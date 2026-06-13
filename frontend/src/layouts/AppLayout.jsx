@@ -17,8 +17,7 @@ const NAV_CONFIG = [
   {
     label: 'OPERATIONS',
     items: [
-      { name: 'Dashboard', icon: Home, path: '/' },
-      { name: 'Control Tower', icon: Radar, path: '/control-tower' }
+      { name: 'Dashboard', icon: Home, path: '/' }
     ]
   },
   {
