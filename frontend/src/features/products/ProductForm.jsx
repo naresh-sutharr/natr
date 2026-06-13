@@ -30,7 +30,7 @@ export default function ProductForm({ mode }) {
   });
 
   const form = useForm({
-    defaultValues: { sku: '', name: '', category: '', unitOfMeasure: 'Units', salesPrice: 0, costPrice: 0, onHandQty: 0, minStockQty: 0, leadTimeDays: 0, procureOnDemand: false, procurementMethod: 'Purchase' }
+    defaultValues: { sku: '', name: '', category: '', imageUrl: '', unitOfMeasure: 'Units', salesPrice: 0, costPrice: 0, onHandQty: 0, minStockQty: 0, leadTimeDays: 0, procureOnDemand: false, procurementMethod: 'Purchase' }
   });
 
   const procureOnDemand = form.watch('procureOnDemand');
@@ -78,6 +78,19 @@ export default function ProductForm({ mode }) {
               </FieldRow>
               <FieldRow label="Category">
                 <input {...form.register('category')} className="field" />
+              </FieldRow>
+              <FieldRow label="Image URL">
+                <div className="flex gap-3 items-center w-full">
+                  <input {...form.register('imageUrl')} className="field flex-1" placeholder="https://..." />
+                  {form.watch('imageUrl') && (
+                    <img 
+                      src={form.watch('imageUrl')} 
+                      alt="Preview" 
+                      className="w-8 h-8 rounded object-cover bg-white border-[0.5px] border-rule" 
+                      onError={(e) => e.target.style.display='none'} 
+                    />
+                  )}
+                </div>
               </FieldRow>
               <FieldRow label="Unit of Measure">
                 <select {...form.register('unitOfMeasure')} className="field">
