@@ -142,13 +142,13 @@ export default function AppLayout() {
         {/* Topbar */}
         <header className="h-[48px] sticky top-0 bg-rust z-10 flex items-center justify-between px-6 text-white shadow-sm">
           {/* Left: Title */}
-          <div className="w-1/3 text-[15px] font-semibold flex items-center truncate pr-4">
+          <div className="flex-1 min-w-0 text-[15px] font-semibold flex items-center truncate pr-4">
             {currentSection}
           </div>
 
           {/* Center: Search Bar */}
-          <div className="w-1/3 flex justify-center">
-            <div className="w-full max-w-[450px] relative">
+          <div className="flex-none w-full max-w-[400px] flex justify-center px-4">
+            <div className="w-full relative">
               <input 
                 type="text" 
                 placeholder="Search SO, PO, MO, product..." 
@@ -161,7 +161,7 @@ export default function AppLayout() {
           </div>
 
           {/* Right: Actions */}
-          <div className="w-1/3 flex items-center justify-end gap-3">
+          <div className="flex-1 min-w-0 flex items-center justify-end gap-3">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-rust2">
               <div className={clsx("w-2 h-2 rounded-full", connected ? "bg-[#198754]" : "bg-[#DC3545]")}></div>
               <span className="font-mono text-[10px] tracking-wider text-white font-medium">
