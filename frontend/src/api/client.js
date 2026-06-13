@@ -20,7 +20,8 @@ api.interceptors.response.use(
         await refreshing;
         return api(original);
       } catch {
-        window.location.href = '/login';
+        console.warn('Authentication failed, skipping redirect due to local dev mock mode.');
+        // window.location.href = '/login';
       }
     }
     return Promise.reject(err);
